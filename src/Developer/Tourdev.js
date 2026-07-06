@@ -3,6 +3,7 @@ import axios from "axios";
 // import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 import "../styles/Tour.css";
+import { BASE_URL } from "../utils/base";
 
 
 function Tour() {
@@ -14,7 +15,7 @@ function Tour() {
     const addTour = async (event) => {
         event.preventDefault();
         const data = { tourName, place };
-        let url = "https://tabs-backend-1.onrender.com/tour/tours/addTour";
+        let url = `${BASE_URL}/tour/tours/addTour`;
         try {
             const res = await axios.post(url, data);
             if (res.status === 201) {

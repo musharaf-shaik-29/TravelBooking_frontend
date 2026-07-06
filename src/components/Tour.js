@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import Layout from "./Layout";
 import "../styles/Tour.css";
+import { BASE_URL } from "../utils/base";
 
 
 function Tour() {
@@ -14,7 +15,7 @@ function Tour() {
     const searchTours = async (event) => {
         event.preventDefault();
         const queryParams = new URLSearchParams({ tourName: searchTour }).toString();
-        const url = `https://tabs-backend-1.onrender.com/tour/tours/getTour?${queryParams}`;
+        const url = `${BASE_URL}/tour/tours/getTour?${queryParams}`;
         try {
             const res = await axios.get(url);
             if (res.status === 200) {

@@ -3,6 +3,7 @@ import axios from "axios";
 // import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 import "../styles/Hotels.css";
+import { BASE_URL } from "../utils/base";
 
 function Hotels() {
     const [city, setCity] = useState("");
@@ -15,7 +16,7 @@ function Hotels() {
         const data = { name: hotelName, city };
         console.log(data);
 
-        let url = "https://tabs-backend-1.onrender.com/hotel/hotels/addHotel";
+        let url = `${BASE_URL}/hotel/hotels/addHotel`;
         try {
             const res = await axios.post(url, data);
             if (res.status === 201) {

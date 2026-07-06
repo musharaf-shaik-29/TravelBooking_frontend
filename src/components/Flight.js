@@ -3,6 +3,7 @@ import "../styles/Flight.css";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import Layout from"./Layout";
+import { BASE_URL } from "../utils/base";
 
 function Flight() {
     const [from, setFrom] = useState("");
@@ -13,7 +14,7 @@ function Flight() {
     const searchFlights = async (event) => {
         event.preventDefault();
         const queryParams = new URLSearchParams({ from, to, date }).toString();
-        const url = `https://tabs-backend-1.onrender.com/flight/flights/getFlights?${queryParams}`;
+        const url = `${BASE_URL}/flight/flights/getFlights?${queryParams}`;
 
         try {
             const res = await axios.get(url);

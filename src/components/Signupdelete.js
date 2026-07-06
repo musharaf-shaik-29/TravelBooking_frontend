@@ -3,12 +3,13 @@ import { useState } from "react";
 import axios from "axios";
 import Layout from "./Layout";
 import "../styles/Signupmodify.css";
+import { BASE_URL } from "../utils/base";
 
 function Signupdelete(){
     const [userid,setid] = useState("");
     const deleteUser = async (event) => {
         event.preventDefault();
-        let url = "https://tabs-backend-1.onrender.com/users/deleteUser/${userid}";
+        let url = `${BASE_URL}/users/deleteUser/${userid}`;
 
         try {
             const res = await axios.delete(url);

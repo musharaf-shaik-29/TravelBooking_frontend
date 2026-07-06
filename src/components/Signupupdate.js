@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import Layout from "./Layout";
 import "../styles/Signupmodify.css";
+import { BASE_URL } from "../utils/base";
 
 function Signupupdate() {
     const [userid, setUserId] = useState("");
@@ -12,7 +13,7 @@ function Signupupdate() {
         event.preventDefault();
         const data = { email, password };
         console.log(data);
-        let url = "https://tabs-backend-1.onrender.com/users/updateUser/${userid}";
+        let url = `${BASE_URL}/users/updateUser/${userid}`;
         try {
             const res = await axios.put(url, data); 
             if (res.status === 200) {

@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import Layout from "./Layout";
 import "../styles/Hotels.css";
+import { BASE_URL } from "../utils/base";
 
 function Hotels() {
     const [city, setCity] = useState("");
@@ -11,7 +12,7 @@ function Hotels() {
     const searchHotels = async (event) => {
         event.preventDefault();
         const queryParams = new URLSearchParams({ city }).toString();
-        const url = `https://tabs-backend-1.onrender.com/hotel/hotels/getHotels?${queryParams}`;
+        const url = `${BASE_URL}/hotel/hotels/getHotels?${queryParams}`;
 
         try {
             const res = await axios.get(url);

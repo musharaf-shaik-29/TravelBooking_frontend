@@ -4,6 +4,7 @@ import axios from "axios";
 // import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import Layout from "./Layout";
+import { BASE_URL } from "../utils/base";
 
 function Signup() {
     const [userid, setUserId] = useState("");
@@ -16,7 +17,7 @@ function Signup() {
         const inputobj = { userid, email, password };
         console.log(inputobj);
 
-        let url = "https://tabs-backend-1.onrender.com/users/createUser";
+        let url = `${BASE_URL}/users/createUser`;
 
         try {
             const res = await axios.post(url, inputobj);
